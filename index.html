@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UniBridge помогает выбрать вуз за рубежом и разобраться с поступлением, документами и переездом.">
+  <title>UniBridge — международное образование</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="universities.js" defer></script>
+  <script src="programs.js" defer></script>
+  <script src="university-photos.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header id="top" class="header wrap">
+    <a class="brand" href="#top"><img src="image/logo.svg?v=2" width="100" height="54" alt="">UniBridge</a>
+    <button class="menu outline" aria-expanded="false" aria-controls="navigation">Меню</button>
+    <nav id="navigation" aria-label="Основная навигация">
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="admission-menu">О поступлении</button>
+        <div class="nav-panel" id="admission-menu" hidden>
+          <a href="#countries">Страны для поступления</a>
+          <a href="#admission">Этапы поступления</a>
+          <a href="#documents">Подготовка документов</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="finder-menu">Подбор вузов</button>
+        <div class="nav-panel" id="finder-menu" hidden>
+          <a href="#universities">Поиск и фильтры</a>
+          <a href="#countries">Вузы по странам</a>
+          <button type="button" data-open="account">Сохранённые страны</button>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="services-menu">Услуги</button>
+        <div class="nav-panel" id="services-menu" hidden>
+          <a href="#free-service">Бесплатный подбор</a>
+          <a href="#paid-service">Сопровождение поступления</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="about-menu">О нас</button>
+        <div class="nav-panel" id="about-menu" hidden>
+          <a href="#about">О проекте UniBridge</a>
+          <a href="#contacts">Команда</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="faq-menu">FAQ</button>
+        <div class="nav-panel" id="faq-menu" hidden>
+          <a href="#faq-apply">Самостоятельная подача</a>
+          <a href="#faq-rules">Требования вузов</a>
+          <a href="#faq-rejection">Если получил отказ</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="contacts-menu">Контакты</button>
+        <div class="nav-panel" id="contacts-menu" hidden>
+          <a href="#contacts">Команда UniBridge</a>
+          <a href="#contact-info">Связь с командой</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="search-icon" aria-label="Поиск по вузам" data-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      <button class="pill account" data-open="account">Личный кабинет</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <h1><strong>UniBridge —</strong><br>твой мост к<br> международному<br> образованию</h1>
+        <p>Поступление, документы, виза и поддержка<br class="desktop"> на каждом этапе — в одном месте</p>
+        <button class="pill primary" data-find>Подобрать вуз <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <div class="wrap benefits" aria-label="Преимущества">
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m3 17 21-9 21 9-21 9zM11 21v10c7 7 19 7 26 0V21m5-2v19"/></svg><span>Информация<br> о поступлении</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26v-5a16 16 0 0 1 32 0v5m-4 9c0 5-4 7-11 7"/><rect x="5" y="23" width="7" height="12" rx="3"/><rect x="36" y="23" width="7" height="12" rx="3"/></svg><span>Поддержка<br> специалистов</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c5 4 10 5 16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11c6-1 11-2 16-6zM17 23l5 5 9-10"/></svg><span>Помощь<br> с документами</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M10 14c8 5 20 5 28 0M10 34c8-5 20-5 28 0"/></svg><span>Помощь<br> с переездом</span></div>
+    </div>
+    <section class="wrap countries" id="countries">
+      <div class="countries-intro">
+        <h2>Страны для поступления</h2>
+        <p>Выбери страну, чтобы посмотреть вузы</p>
+        <button class="outline" data-open="catalog">Все страны <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="featured" class="country-grid"></div>
+    </section>
+    <section class="wrap section finder" id="universities" aria-labelledby="finder-title">
+      <h2 id="finder-title">Подбери вуз под свой запрос</h2>
+      <p>Укажи название вуза, город или направление. Выставь нужные фильтры и нажми «Найти вузы».</p>
+      <form class="finder-form" id="finder">
+        <label class="query">Что хочешь изучать?
+          <input type="search" name="query" id="university-search" placeholder="Например, информатика в Китае">
+        </label>
+        <label>Страна<select name="country"><option value="">Все страны</option></select></label>
+        <label>Направление<select name="field"><option value="">Все направления</option></select></label>
+        <label>Уровень<select name="level"><option value="">Любой уровень</option></select></label>
+        <label>Язык обучения<select name="language"><option value="">Любой язык</option></select></label>
+        <div class="finder-actions"><button class="pill" type="submit" aria-controls="university-results">Найти вузы</button><button class="outline" type="reset">Сбросить</button></div>
+      </form>
+      <p class="catalog-note">В карточках указаны программы, добавленные в UniBridge. Полные списки, сроки и требования на текущий набор доступны на сайтах вузов.</p>
+      <p id="university-status" role="status"></p>
+      <div id="university-results" class="university-grid"></div>
+    </section>
+    <section class="wrap section" id="admission">
+      <h2>Как поступить за рубеж</h2>
+      <ol class="steps">
+        <li><h3>Выбери программу</h3><p>Определи страну, направление и язык обучения. Проверь требования и сроки на сайте вуза.</p></li>
+        <li id="documents"><h3>Подготовь документы</h3><p>Уточни, какие документы, переводы и вступительные экзамены нужны для подачи.</p></li>
+        <li><h3>Спланируй переезд</h3><p>После зачисления уточни правила въезда и заранее узнай про жильё и страховку.</p></li>
+      </ol>
+    </section>
+    <section class="wrap section" id="services">
+      <h2>Услуги UniBridge</h2>
+      <div class="services">
+        <article id="free-service"><h3>Базовый подбор</h3><p class="price">Бесплатно</p><p>Выбор страны, первые шаги по подготовке и информация для самостоятельной подачи.</p><button class="outline" data-find>Подобрать вуз →</button></article>
+        <article id="paid-service"><h3>Сопровождение поступления</h3><p class="price">От 4 000 ₽</p><p>Первичная консультация, подбор 1–3 вузов, чек-лист со сроками, проверка комплектности документов и помощь с анкетой.</p><a class="outline" href="#contacts">Связаться с командой →</a></article>
+      </div>
+    </section>
+    <div class="wrap section editorial">
+      <section id="about"><h2>О нас</h2><p>UniBridge помогает иностранным абитуриентам и студентам разобраться с поступлением и адаптацией за рубежом. При подборе вузов проект ориентируется на критерии студента и предусматривает маркировку партнёрских вузов.</p></section>
+      <section id="faq"><h2>Частые вопросы</h2>
+        <details id="faq-apply"><summary>Можно ли подать документы самостоятельно?</summary><p>Да. Базовая информация и подбор страны доступны бесплатно.</p></details>
+        <details id="faq-rules"><summary>Где проверить актуальные требования?</summary><p>Условия приёма и сроки уточняй на официальном сайте выбранного вуза. Правила въезда проверяй на сайте консульства.</p></details>
+        <details id="faq-rejection"><summary>Что делать, если получил отказ?</summary><p>В проекте предусмотрены разбор причин и скидка 50% на повторное сопровождение.</p></details>
+      </section>
+    </div>
+  </main>
+  <footer class="footer" id="contacts">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="#top">UniBridge</a>
+        <p>Поступление и обучение за рубежом</p>
+      </div>
+      <div>
+        <h2>Команда UniBridge</h2>
+        <p>Софья Мухаева · Алана Квициния · Дарья Осенняя</p>
+        <p id="contact-info">Контакты команды будут добавлены перед запуском.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#countries">Страны для поступления</a>
+        <a href="#universities">Подбор вузов</a>
+        <a href="#faq">Частые вопросы</a>
+      </div>
+    </div>
+    <details class="wrap photo-credits">
+      <summary>Авторы фотографий</summary>
+      <ul>
+        <li>Китай — <a href="https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg">Severin.stalder</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+        <li>Казахстан — <a href="https://commons.wikimedia.org/wiki/File:Almaty_K%C3%B6k_T%C3%B6be.jpg">Dauren Nabijan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+        <li>Сербия — <a href="https://commons.wikimedia.org/wiki/File:Hram_svetog_save_beograd_0005_(edited).jpg">Npps90</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+      </ul>
+      <p>Фотографии кадрированы для карточек.</p>
+      <details>
+        <summary>Фотографии вузов</summary>
+        <ul id="university-photo-credits"></ul>
+      </details>
+    </details>
+  </footer>
+
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <h2 id="catalog-title">Все направления</h2>
+    <label for="country-search">Поиск по странам</label>
+    <input id="country-search" type="search" placeholder="Например, Россия" autocomplete="off">
+    <p id="catalog-status" role="status"></p>
+    <div id="catalog-results" class="catalog-results"></div>
+  </dialog>
+  <dialog id="country" aria-labelledby="country-title">
+    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <button id="back" class="text-button">← Все страны</button>
+    <h2 id="country-title"></h2>
+    <img id="country-photo" class="country-photo" alt="">
+    <p id="country-description"></p>
+    <h3>С чего начать</h3>
+    <ol id="country-steps"></ol>
+    <div class="dialog-actions"><button class="pill" id="show-country-universities">Перейти к подбору вузов</button>
+    <button class="outline" id="save-country">Сохранить направление</button></div>
+    <p id="save-status" role="status"></p>
+  </dialog>
+  <dialog id="university" aria-labelledby="university-title">
+    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <div id="university-overview">
+      <h2 id="university-title" tabindex="-1"></h2>
+      <p id="university-location"></p>
+      <img id="university-photo" class="university-photo" alt="">
+      <h3 id="university-program-heading">Программы подготовки</h3>
+      <p class="program-instructions">Нажми на программу, чтобы посмотреть срок обучения, предметы и возможности после выпуска.</p>
+      <ul id="university-programs" class="program-list"></ul>
+      <a id="university-program-link" class="site-link" target="_blank" rel="noopener noreferrer">Все программы на сайте вуза ↗</a>
+      <h3>Документы для поступления</h3>
+      <p>Ориентировочный список для иностранного абитуриента. Проверь требования к выбранной программе перед подачей.</p>
+      <ul id="university-documents"></ul>
+      <h3>После выпуска</h3>
+      <p id="university-career"></p>
+      <div class="dialog-actions">
+        <a id="university-admission" class="pill" target="_blank" rel="noopener noreferrer">Приёмная комиссия ↗</a>
+        <a id="university-site" class="outline" target="_blank" rel="noopener noreferrer">Сайт вуза ↗</a>
+      </div>
+    </div>
+    <div id="program-detail" hidden>
+      <button id="back-to-programs" class="text-button" type="button">← К программам вуза</button>
+      <h2 id="program-title" tabindex="-1"></h2>
+      <p id="program-university"></p>
+      <dl class="program-facts">
+        <div><dt>Уровень</dt><dd id="program-level"></dd></div>
+        <div><dt>Язык обучения</dt><dd id="program-language"></dd></div>
+        <div><dt>Срок обучения</dt><dd id="program-duration"></dd></div>
+      </dl>
+      <h3>О программе</h3>
+      <p id="program-overview"></p>
+      <h3 id="program-subject-heading">Предметы</h3>
+      <ul id="program-subjects"></ul>
+      <h3>Возможности после выпуска</h3>
+      <p id="program-career"></p>
+      <p id="program-source-note" class="program-source-note"></p>
+      <div class="dialog-actions">
+        <a id="program-source" class="outline" target="_blank" rel="noopener noreferrer"></a>
+        <a id="program-admission" class="outline" target="_blank" rel="noopener noreferrer">Правила поступления ↗</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="account" aria-labelledby="account-title">
+    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <h2 id="account-title">Личный кабинет</h2>
+    <p>Сохранённые направления доступны в этом браузере.</p>
+    <div id="saved-list" class="catalog-results"></div>
+  </dialog>
+</body>
+</html>
