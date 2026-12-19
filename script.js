@@ -72,16 +72,54 @@ function showCatalog() {
   search.focus();
 }
 
+// Keep the home page light: the model code and local poster are requested only for a destination.
+const landmarkCards = {
+  russia: ['01', 'Москва', 'Московский Кремль', 'Спасская башня с часами и кремлёвской стеной'],
+  china: ['02', 'Пекин · Храм Неба', 'Зал молитв об урожае', 'Круглый павильон с тремя синими крышами'],
+  kazakhstan: ['03', 'Астана', 'Монумент «Байтерек»', 'Золотой шар на белой решётчатой башне'],
+  uae: ['04', 'Дубай', 'Бурдж-Халифа', 'Ступенчатый небоскрёб с тремя крыльями и шпилем'],
+  serbia: ['05', 'Белград', 'Храм Святого Саввы', 'Белокаменный храм с зелёными куполами'],
+};
+let landmarkLoad;
+function showLandmark(country) {
+  const panel = document.querySelector('#landmark');
+  const card = landmarkCards[country.id];
+  panel.hidden = !card;
+  if (!card) return;
+  document.querySelector('#country-photo').hidden = true;
+  panel.dataset.place = country.id;
+  document.querySelector('#landmark-number').textContent = card[0] + ' / 05';
+  document.querySelector('#landmark-place').textContent = card[1];
+  document.querySelector('#landmark-title').textContent = card[2];
+  document.querySelector('#landmark-mode').textContent = 'Миниатюра';
+  document.querySelector('#landmark-controls').hidden = true;
+  document.querySelector('#landmark-canvas').hidden = true;
+  const poster = document.querySelector('#landmark-poster');
+  poster.src = 'landmarks/' + country.id + '.webp';
+  poster.alt = card[3];
+  poster.hidden = false;
+  if (!landmarkLoad) landmarkLoad = new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = 'landmarks/viewer.js';
+    script.onload = () => resolve(window.UniBridgeLandmarks);
+    script.onerror = () => resolve(null);
+    document.head.append(script);
+  });
+  landmarkLoad.then(viewer => {
+    if (countryDialog.open && selectedCountry === country) viewer?.open(country.id);
+  });
+}
 function showCountry(country) {
   selectedCountry = country;
   document.querySelector('#country-title').textContent = country.name;
   const photo = document.querySelector('#country-photo');
   photo.hidden = !country.photo;
-  if (country.photo) photo.src = 'image/' + country.id + '.webp';
+  if (country.photo && !landmarkCards[country.id]) photo.src = 'image/' + country.id + '.webp';
   document.querySelector('#country-description').textContent = country.description;
   saveStatus.textContent = '';
   updateSaveButton();
   openDialog(countryDialog);
+  showLandmark(country);
 }
 
 function updateSaveButton() {
@@ -261,13 +299,25 @@ function element(tag, value, className) {
 
 function setUniversityPhoto(image, university) {
   const photo = universityPhotos[university.id];
-  image.src = 'image/universities/' + university.id + '.webp';
-  image.alt = photo.alt;
+  const country = countries.find(item => item.id === university.country);
+  image.hidden = !photo && !country?.photo;
+  if (photo) {
+    image.src = 'image/universities/' + university.id + '.webp';
+    image.alt = photo.alt;
+  } else if (country?.photo) {
+    image.src = 'image/' + country.id + '.webp';
+    image.alt = 'Иллюстрация направления: ' + country.name + '. Не фотография вуза.';
+  } else {
+    image.removeAttribute('src');
+    image.alt = '';
+  }
+  return !photo && Boolean(country?.photo);
 }
 
 function renderUniversityPhotoCredits() {
   const credits = document.querySelector('#university-photo-credits');
-  credits.replaceChildren(...universities.map(university => {
+  const photographed = universities.filter(university => universityPhotos[university.id]);
+  credits.replaceChildren(...photographed.map(university => {
     const photo = universityPhotos[university.id];
     const item = element('li', university.name + ' · ');
     const source = element('a', photo.author);
@@ -284,27 +334,63 @@ function renderUniversityPhotoCredits() {
 
 renderUniversityPhotoCredits();
 
+// A small original line engraving for each field of study. All decoration is local.
+const fieldEngravings = {
+  it: 'M11 16 4 23l7 7m23-14 7 7-7 7M26 9l-7 28',
+  engineering: 'M3 32h40M4 28l10-17 10 17 10-17 8 17M14 11v17m20-17v17M3 28h40',
+  business: 'M4 37h38M8 32v-8h6v8m5 0V19h6v13m5 0V11h6v21M7 16l11-6 7 3 12-8',
+  society: 'M4 13q10-4 18 2v22q-9-6-18-3zm36 0q-10-4-18 2v22q9-6 18-3zM8 19q5-1 10 2m9 0q5-3 9-2',
+  science: 'M8 35 17 16l11 9 10-14M10 36a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm10-22a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm10-17a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  design: 'M5 36 23 5l18 31zM13 31l10-17 10 17zM7 36h34',
+  arts: 'M15 31V13l20-5v20M15 18l20-5M15 31c0 6-10 9-10 3 0-5 10-8 10-3zm20-3c0 6-10 9-10 3 0-5 10-8 10-3z',
+  medicine: 'M4 24h9l5-12 8 23 6-15 3 4h7',
+};
+function fieldEngraving(field) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 46 44');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'field-engraving');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', fieldEngravings[field] ?? fieldEngravings.society);
+  svg.append(path);
+  return svg;
+}
+
+function campusNumber(university) {
+  return String(universities.indexOf(university) + 1).padStart(2, '0');
+}
+
 function universityCard(result, isBest) {
   const { university, country, matches } = result;
-  const card = element('article', '', 'university-card');
+  const card = element('article', '', 'university-card campus-postcard');
+  card.dataset.country = country.id;
+  const cover = element('div', '', 'postcard-cover');
   const photo = element('img', '', 'university-card-photo');
   photo.loading = 'lazy';
   photo.decoding = 'async';
-  setUniversityPhoto(photo, university);
-  card.append(photo);
-  if (isBest) card.append(element('p', 'Лучшее совпадение в каталоге', 'match-label'));
-  card.append(element('p', country.name + ' · ' + university.city, 'location'));
-  card.append(element('h3', university.name));
-  const programs = matches.slice(0, 3).map(({program}) => element('li', program[0]));
-  const list = element('ul', '', 'program-list');
-  list.append(...programs);
-  card.append(list);
-  const shown = matches.length > 3 ? 'Ещё ' + (matches.length - 3) + ' в карточке · ' : '';
-  card.append(element('p', shown + 'Всего программ: ' + university.programs.length, 'location'));
-  const button = element('button', 'Программы и документы →', 'outline');
+  const hasCountryIllustration = setUniversityPhoto(photo, university);
+  cover.append(photo);
+  if (hasCountryIllustration) cover.append(element('span', 'Иллюстрация страны', 'postcard-caption'));
+  card.append(cover);
+  const copy = element('div', '', 'postcard-copy');
+  const line = element('div', '', 'campus-dateline');
+  line.append(element('span', country.name + ' · ' + university.city), element('span', '№ ' + campusNumber(university)));
+  copy.append(line, element('h3', university.name));
+  if (isBest) copy.append(element('p', 'Лучшее совпадение в каталоге', 'postcard-match'));
+  const scope = matches.length < university.programs.length;
+  const summary = scope ? matches[0].program[0] : [...new Set(matches.map(({program}) => fields[program[1]].name))].slice(0, 3).join(' · ');
+  copy.append(element('p', summary, 'postcard-summary'));
+  const footer = element('div', '', 'postcard-foot');
+  footer.append(element('span', 'Программ: ' + university.programs.length));
+  const button = element('button', 'Открыть вуз', 'postcard-open');
   button.type = 'button';
+  button.setAttribute('aria-label', 'Открыть вуз: ' + university.name);
   button.addEventListener('click', () => showUniversity(result));
-  card.append(button);
+  footer.append(button);
+  copy.append(footer);
+  card.append(copy);
   return card;
 }
 
@@ -332,23 +418,43 @@ function showUniversity({ university, country, matches }) {
   activeProgramButton = null;
   document.querySelector('#university-title').textContent = university.name;
   document.querySelector('#university-location').textContent = country.name + ' · ' + university.city;
-  setUniversityPhoto(document.querySelector('#university-photo'), university);
-  document.querySelector('#university-program-heading').textContent = 'Программы подготовки (' + university.programs.length + ')';
+  const image = document.querySelector('#university-photo');
+  const hasCountryIllustration = setUniversityPhoto(image, university);
+  universityDialog.dataset.country = country.id;
+  const caption = document.querySelector('#university-photo-caption');
+  caption.textContent = hasCountryIllustration ? 'Иллюстрация страны' : image.alt;
+  caption.hidden = !caption.textContent;
+  document.querySelector('#campus-number').textContent = 'Атлас вузов / ' + campusNumber(university);
   const matched = new Set(matches.map(item => item.program));
   const programs = [...university.programs].sort((first, second) => Number(matched.has(second)) - Number(matched.has(first)));
-  document.querySelector('#university-programs').replaceChildren(...programs.map(program => {
-    const [name, field, level, language] = program;
-    const item = element('li', '');
-    const button = element('button', '', 'program-button');
-    button.type = 'button';
-    button.append(element('span', name), element('small', fields[field].name + ' · ' + levels[level] + ' · ' + languages[language]));
-    button.addEventListener('click', () => showProgram(university, country, program, button));
-    item.append(button);
-    if (matches.length < programs.length && matched.has(program)) {
-      item.classList.add('matching-program');
-    }
-    return item;
-  }));
+  const fieldSelect = document.querySelector('#campus-field');
+  const fieldIds = [...new Set(programs.map(program => program[1]))];
+  fieldSelect.replaceChildren(new Option('Все области', ''), ...fieldIds.map(id => new Option(fields[id].name, id)));
+  fieldSelect.parentElement.hidden = fieldIds.length < 2;
+  const tiles = document.querySelector('#university-programs');
+  const heading = document.querySelector('#university-program-heading');
+  function renderProgramTiles() {
+    const visible = fieldSelect.value ? programs.filter(program => program[1] === fieldSelect.value) : programs;
+    heading.textContent = 'Программы подготовки (' + visible.length + ')';
+    tiles.replaceChildren(...visible.map(program => {
+      const [name, field, level, language] = program;
+      const item = element('li', '', 'course-tile');
+      const button = element('button', '', 'program-button');
+      button.type = 'button';
+      button.dataset.field = field;
+      const top = element('span', '', 'course-top');
+      top.append(fieldEngraving(field), element('span', fields[field].name));
+      button.append(top, element('strong', name, 'course-name'), element('small', levels[level] + ' · ' + languages[language], 'course-facts'));
+      if (matches.length < programs.length && matched.has(program)) {
+        button.append(element('span', 'По твоему запросу', 'course-match'));
+      }
+      button.addEventListener('click', () => showProgram(university, country, program, button));
+      item.append(button);
+      return item;
+    }));
+  }
+  fieldSelect.onchange = renderProgramTiles;
+  renderProgramTiles();
   document.querySelector('#university-documents').replaceChildren(...[...baseDocuments, ...university.documents].map(item => element('li', item)));
   document.querySelector('#university-career').textContent = university.career;
   document.querySelector('#university-program-link').href = university.programsUrl;
@@ -360,6 +466,9 @@ function showUniversity({ university, country, matches }) {
 
 function showProgram(university, country, [name, field, level, language], button) {
   activeProgramButton = button;
+  programDetail.dataset.field = field;
+  document.querySelector('#program-field').textContent = fields[field].name;
+  document.querySelector('.course-emblem').replaceChildren(fieldEngraving(field));
   const profile = profileByProgram.get(name);
   const official = officialProgramFacts.get([university.id, name, level].join(':'));
   programTitle.textContent = name;
