@@ -7,6 +7,7 @@
   <title>UniBridge — международное образование</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="campus.css">
+  <link rel="stylesheet" href="interface.css">
   <script src="country-photos.js" defer></script>
   <script src="universities.js" defer></script>
   <script src="programs.js" defer></script>
@@ -66,17 +67,26 @@
     </nav>
     <div class="header-actions">
       <button class="search-icon" aria-label="Поиск по вузам" data-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
-      <button class="pill account" data-open="account">Личный кабинет</button>
+      <button class="pill account" data-open="account" aria-label="Личный кабинет"><span class="account-full">Личный кабинет</span><span class="account-short" aria-hidden="true">Кабинет</span></button>
     </div>
   </header>
   <main>
-    <section class="hero">
-      <div class="hero-image" aria-hidden="true"></div>
-      <div class="wrap hero-copy">
-        <h1><strong>UniBridge —</strong><br>твой мост к<br> международному<br> образованию</h1>
-        <p>Поступление, документы, виза и поддержка<br class="desktop"> на каждом этапе — в одном месте</p>
-        <button class="pill primary" data-find>Подобрать вуз <span aria-hidden="true">→</span></button>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Навигатор по вузам</p>
+        <h1 id="hero-title">Выбери свой<br>университет.</h1>
+        <p class="hero-subtitle">Рассмотри кампусы, сравни программы и найди своё направление в одной из пяти стран.</p>
+        <div class="hero-actions">
+          <button class="pill primary" data-find>Подобрать вуз <span aria-hidden="true">→</span></button>
+          <a class="hero-secondary" href="#countries">Смотреть страны</a>
+        </div>
       </div>
+      <button class="hero-campus" type="button" id="featured-campus" aria-label="Открыть карточку Пекинского университета">
+        <img id="featured-campus-photo" fetchpriority="high" src="image/universities/pku.webp" alt="">
+        <span class="hero-campus-tag">Кампус в фокусе</span>
+        <span class="hero-campus-copy"><span>Китай · Пекин</span><strong>Пекинский университет</strong></span>
+        <span class="hero-campus-open" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+      </button>
     </section>
     <div class="wrap benefits" aria-label="Преимущества">
       <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m3 17 21-9 21 9-21 9zM11 21v10c7 7 19 7 26 0V21m5-2v19"/></svg><span>Информация<br> о поступлении</span></div>
@@ -204,7 +214,7 @@
         <figcaption class="campus-cover-caption" id="university-photo-caption"></figcaption>
       </figure>
       <header class="campus-title-block">
-        <div class="campus-dateline"><span id="university-location"></span><span id="campus-number" aria-hidden="true"></span></div>
+        <div class="campus-dateline"><span id="university-location"></span></div>
         <h2 id="university-title" tabindex="-1"></h2>
       </header>
       <section class="campus-content" aria-labelledby="university-program-heading">

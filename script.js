@@ -282,6 +282,7 @@ function element(tag, value, className) {
 
 function setUniversityPhoto(image, university) {
   const photo = universityPhotos[university.id];
+  image.style.objectPosition = photo?.position ?? '';
   const country = countries.find(item => item.id === university.country);
   image.hidden = !photo && !country?.photo;
   if (photo) {
@@ -356,10 +357,6 @@ function fieldEngraving(field) {
   return svg;
 }
 
-function campusNumber(university) {
-  return String(universities.indexOf(university) + 1).padStart(2, '0');
-}
-
 function universityCard(result, isBest) {
   const { university, country, matches } = result;
   const card = element('article', '', 'university-card campus-postcard');
@@ -374,7 +371,7 @@ function universityCard(result, isBest) {
   card.append(cover);
   const copy = element('div', '', 'postcard-copy');
   const line = element('div', '', 'campus-dateline');
-  line.append(element('span', country.name + ' · ' + university.city), element('span', '№ ' + campusNumber(university)));
+  line.append(element('span', country.name + ' · ' + university.city));
   copy.append(line, element('h3', university.name));
   if (isBest) copy.append(element('p', 'Лучшее совпадение в каталоге', 'postcard-match'));
   const scope = matches.length < university.programs.length;
@@ -422,7 +419,6 @@ function showUniversity({ university, country, matches }) {
   const caption = document.querySelector('#university-photo-caption');
   caption.textContent = hasCountryIllustration ? 'Иллюстрация страны' : image.alt;
   caption.hidden = !caption.textContent;
-  document.querySelector('#campus-number').textContent = 'Атлас вузов / ' + campusNumber(university);
   const matched = new Set(matches.map(item => item.program));
   const programs = [...university.programs].sort((first, second) => Number(matched.has(second)) - Number(matched.has(first)));
   const fieldSelect = document.querySelector('#campus-field');
@@ -543,3 +539,12 @@ document.querySelector('#show-country-universities').addEventListener('click', (
   showFinder(selectedCountry.id);
   renderUniversities();
 });
+
+// The photographed campus on the front page opens its real catalog record.
+const featuredCampus = universities.find(university => university.id === 'pku');
+if (featuredCampus) {
+  setUniversityPhoto(document.querySelector('#featured-campus-photo'), featuredCampus);
+  document.querySelector('#featured-campus').addEventListener('click', () => {
+    showUniversity(rankUniversity(featuredCampus, {}, []));
+  });
+}
