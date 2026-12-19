@@ -6,6 +6,8 @@
   <meta name="description" content="UniBridge помогает выбрать вуз за рубежом и разобраться с поступлением, документами и переездом.">
   <title>UniBridge — международное образование</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="campus.css">
+  <script src="country-photos.js" defer></script>
   <script src="universities.js" defer></script>
   <script src="programs.js" defer></script>
   <script src="university-photos.js" defer></script>
@@ -150,14 +152,11 @@
     </div>
     <details class="wrap photo-credits">
       <summary>Авторы фотографий</summary>
-      <ul>
-        <li>Китай — <a href="https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg">Severin.stalder</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
-        <li>Казахстан — <a href="https://commons.wikimedia.org/wiki/File:Almaty_K%C3%B6k_T%C3%B6be.jpg">Dauren Nabijan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
-        <li>Сербия — <a href="https://commons.wikimedia.org/wiki/File:Hram_svetog_save_beograd_0005_(edited).jpg">Npps90</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
-      </ul>
-      <p>Фотографии кадрированы для карточек.</p>
+      <ul id="country-photo-credits"></ul>
+      <p>Фото стран кадрированы, уменьшены и сохранены в WebP. Для обработанных версий сохранены указанные лицензии.</p>
       <details>
         <summary>Фотографии вузов</summary>
+        <p>Фотографии уменьшены и сохранены в WebP. При показе в карточке кадр может обрезаться. Источник, автор и лицензия указаны у каждого снимка, где они доступны.</p>
         <ul id="university-photo-credits"></ul>
       </details>
     </details>
@@ -166,47 +165,78 @@
   <dialog id="catalog" aria-labelledby="catalog-title">
     <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
     <h2 id="catalog-title">Все направления</h2>
-    <label for="country-search">Поиск по странам</label>
-    <input id="country-search" type="search" placeholder="Например, Россия" autocomplete="off">
+    <label for="country-search">Поиск по стране или городу на обложке</label>
+    <input id="country-search" type="search" placeholder="Например, Россия или Москва" autocomplete="off">
     <p id="catalog-status" role="status"></p>
     <div id="catalog-results" class="catalog-results"></div>
   </dialog>
   <dialog id="country" aria-labelledby="country-title">
-    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
-    <button id="back" class="text-button">← Все страны</button>
-    <h2 id="country-title"></h2>
-    <img id="country-photo" class="country-photo" alt="">
-    <p id="country-description"></p>
-    <h3>С чего начать</h3>
-    <ol id="country-steps"></ol>
-    <div class="dialog-actions"><button class="pill" id="show-country-universities">Перейти к подбору вузов</button>
-    <button class="outline" id="save-country">Сохранить направление</button></div>
-    <p id="save-status" role="status"></p>
+    <form class="campus-close" method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <figure class="campus-cover destination-cover">
+      <img id="country-photo" alt="">
+      <figcaption class="campus-cover-caption" id="country-caption"></figcaption>
+    </figure>
+    <header class="campus-title-block">
+      <div class="campus-dateline"><span>Атлас направлений</span><span id="country-number" aria-hidden="true"></span></div>
+      <h2 id="country-title" tabindex="-1"></h2>
+      <p id="country-stats"></p>
+      <div class="dialog-actions">
+        <button class="pill" id="show-country-universities">Посмотреть вузы</button>
+        <button class="outline" id="save-country">Сохранить направление</button>
+      </div>
+      <p id="save-status" role="status"></p>
+    </header>
+    <section class="destination-content" aria-labelledby="country-start">
+      <div class="destination-guide">
+        <p class="campus-kicker">Поступление</p>
+        <h3 id="country-start">С чего начать</h3>
+        <p id="country-description"></p>
+      </div>
+      <ol id="country-steps"></ol>
+      <button id="back" class="text-button" type="button">← Все страны</button>
+    </section>
   </dialog>
   <dialog id="university" aria-labelledby="university-title">
-    <form method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
+    <form class="campus-close" method="dialog"><button class="close outline" aria-label="Закрыть">×</button></form>
     <div id="university-overview">
-      <h2 id="university-title" tabindex="-1"></h2>
-      <p id="university-location"></p>
-      <img id="university-photo" class="university-photo" alt="">
-      <h3 id="university-program-heading">Программы подготовки</h3>
-      <p class="program-instructions">Нажми на программу, чтобы посмотреть срок обучения, предметы и возможности после выпуска.</p>
-      <ul id="university-programs" class="program-list"></ul>
-      <a id="university-program-link" class="site-link" target="_blank" rel="noopener noreferrer">Все программы на сайте вуза ↗</a>
-      <h3>Документы для поступления</h3>
-      <p>Ориентировочный список для иностранного абитуриента. Проверь требования к выбранной программе перед подачей.</p>
-      <ul id="university-documents"></ul>
-      <h3>После выпуска</h3>
-      <p id="university-career"></p>
-      <div class="dialog-actions">
-        <a id="university-admission" class="pill" target="_blank" rel="noopener noreferrer">Приёмная комиссия ↗</a>
-        <a id="university-site" class="outline" target="_blank" rel="noopener noreferrer">Сайт вуза ↗</a>
+      <figure class="campus-cover">
+        <img id="university-photo" class="university-photo" alt="">
+        <figcaption class="campus-cover-caption" id="university-photo-caption"></figcaption>
+      </figure>
+      <header class="campus-title-block">
+        <div class="campus-dateline"><span id="university-location"></span><span id="campus-number" aria-hidden="true"></span></div>
+        <h2 id="university-title" tabindex="-1"></h2>
+      </header>
+      <section class="campus-content" aria-labelledby="university-program-heading">
+        <div class="campus-section-top">
+          <div><p class="campus-kicker">Образование</p><h3 id="university-program-heading">Программы подготовки</h3></div>
+          <label class="campus-filter" hidden>Область обучения<select id="campus-field"></select></label>
+        </div>
+        <ul id="university-programs" class="program-list"></ul>
+        <a id="university-program-link" class="site-link" target="_blank" rel="noopener noreferrer">Все программы на сайте вуза ↗</a>
+      </section>
+      <div class="campus-practical">
+        <section><p class="campus-kicker">Поступление</p><h3>Какие документы нужны</h3>
+          <p>Ориентировочный список для иностранного абитуриента. Проверь требования к выбранной программе перед подачей.</p>
+          <ul id="university-documents"></ul>
+        </section>
+        <section><p class="campus-kicker">Карьера</p><h3>После выпуска</h3>
+          <p id="university-career"></p>
+          <div class="dialog-actions">
+            <a id="university-admission" class="pill" target="_blank" rel="noopener noreferrer">Приёмная комиссия ↗</a>
+            <a id="university-site" class="outline" target="_blank" rel="noopener noreferrer">Сайт вуза ↗</a>
+          </div>
+        </section>
       </div>
     </div>
     <div id="program-detail" hidden>
       <button id="back-to-programs" class="text-button" type="button">← К программам вуза</button>
-      <h2 id="program-title" tabindex="-1"></h2>
-      <p id="program-university"></p>
+      <header class="course-mast">
+        <div class="course-mast-copy"><p class="campus-kicker" id="program-field"></p>
+          <h2 id="program-title" tabindex="-1"></h2>
+          <p id="program-university"></p></div>
+        <div class="course-emblem" aria-hidden="true"></div>
+      </header>
       <dl class="program-facts">
         <div><dt>Уровень</dt><dd id="program-level"></dd></div>
         <div><dt>Язык обучения</dt><dd id="program-language"></dd></div>

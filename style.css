@@ -56,11 +56,6 @@ h1 strong { font-size: 1.17em; font-weight: 650; }
 h2 { font-size: clamp(25px, 2.8vw, 38px); line-height: 1.04; letter-spacing: -.033em; }
 .countries p { margin-block: 13px 10px; color: var(--muted); }
 .country-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.country-card { position: relative; isolation: isolate; min-height: clamp(135px, 15vw, 225px); border: 0; border-radius: 14px; overflow: hidden; display: flex; align-items: end; padding: 14px; color: white; background: #547398; text-align: left; }
-.country-card img, .country-card::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.country-card img { object-fit: cover; transition: transform .24s; }
-.country-card::after { content: ''; background: linear-gradient(transparent 46%, #0c1727e0); }
-.country-card:hover img { transform: scale(1.05); }
 .section, .footer { padding-block: clamp(30px, 5vw, 64px); border-top: 1px solid var(--line); }
 .section h2, .footer h2 { margin-bottom: 20px; }
 .section p, .footer p, dialog p, dialog li { line-height: 1.55; color: var(--muted); }
@@ -112,7 +107,6 @@ dialog input { display: block; width: 100%; padding: 12px; border: 1px solid #78
   *, *::before, *::after { transition: none !important; }
 }
 
-.country-card:hover { box-shadow: inset 0 0 0 2px #ffffffa6; }
 .finder-form {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -225,11 +219,6 @@ dialog input { display: block; width: 100%; padding: 12px; border: 1px solid #78
 .benefits { padding-block: clamp(24px, 3.5vw, 44px); }
 .countries { gap: 20px; padding: 12px 0 clamp(38px, 6vw, 78px); }
 .country-grid { gap: 12px; }
-.country-card { min-height: clamp(146px, 15vw, 225px); padding: 16px; }
-.country-card > span { display: grid; gap: 5px; font-size: clamp(14px, 1.35vw, 18px); font-weight: 700; }
-.country-card small { color: #e3edff; font-size: 13px; font-weight: 400; }
-.country-card::after { background: linear-gradient(transparent 27%, #0c1727ed); }
-.country-photo { width: 100%; max-height: 205px; object-fit: cover; border-radius: 14px; margin-bottom: 13px; }
 .finder-form { margin-block: 26px 15px; }
 .university-grid { gap: clamp(14px, 2vw, 24px); }
 .university-card { gap: 12px; padding: clamp(18px, 2.4vw, 29px); box-shadow: 0 6px 20px #14213b08; }
