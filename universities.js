@@ -13,6 +13,7 @@ const fields = {
   society: { name: 'Гуманитарные и социальные науки', aliases: 'психология социология лингвистика история политология право гуманитарный language law' },
   science: { name: 'Естественные науки', aliases: 'физика химия биология география экология естественный physics chemistry biology' },
   design: { name: 'Архитектура и дизайн', aliases: 'дизайнер архитектура архитектор graphic design architecture' },
+  arts: { name: 'Музыка и исполнительские искусства', aliases: 'музыка музыкальный композитор музыкант исполнение композиция music performance composition arts' },
   medicine: { name: 'Медицина и здоровье', aliases: 'врач стоматология фармация лечебное дело medical medicine' },
 };
 
@@ -535,5 +536,127 @@ const universities = [
     ],
     documents: ['Признание иностранного документа об образовании и заверенный перевод по правилам факультета.', 'Подтверждение языка и результаты вступительных испытаний, если они предусмотрены.'],
     career: 'ИТ, туризм, гостиничное дело, маркетинг, управление и международные проекты.',
+  },
+  // In sourced rows, the optional fifth and sixth values are the official
+  // programme page and its published duration. The first four fields are unchanged.
+  {
+    id: 'mirea', country: 'russia', city: 'Москва', name: 'РТУ МИРЭА',
+    aliases: 'российский технологический университет москва mirea russian technological university moscow',
+    site: 'https://www.mirea.ru/', admission: 'https://priem.mirea.ru/', programsUrl: 'https://studyinrussia.ru/index.php/ru/university-show/332/programm-trainings',
+    programs: [
+      ['Разработка программных продуктов и проектирование информационных систем', 'it', 'bachelor', 'ru', 'https://studyinrussia.ru/index.php/university-show/332/programm-trainings/575'],
+      ['Искусственный интеллект и машинное обучение', 'it', 'bachelor', 'ru', 'https://studyinrussia.ru/index.php/university-show/332/programm-trainings/534'],
+      ['Биотехнология', 'science', 'bachelor', 'ru', 'https://studyinrussia.ru/university-show/332/programm-trainings/628'],
+    ],
+    documents: ['Сверь правила приёма для иностранных граждан: проверь, нужен ли перевод документов и какие испытания предусмотрены для профиля.'],
+    career: 'В зависимости от профиля: разработка приложений, аналитика данных, работа в биотехнологических лабораториях или дальнейшая учёба.',
+  },
+  {
+    id: 'rudn', country: 'russia', city: 'Москва', name: 'РУДН имени Патриса Лумумбы',
+    aliases: 'российский университет дружбы народов рудн peoples friendship university rudn moscow',
+    site: 'https://www.rudn.ru/', admission: 'https://international.rudn.ru/', programsUrl: 'https://admission.rudn.ru/undergraduate/directions/',
+    programs: [
+      ['Прикладная информатика', 'it', 'bachelor', 'ru', 'https://admission.rudn.ru/undergraduate/directions/programs/prikladnaya_informatika_ochnaya104751_112390/8412498/', '4 года'],
+      ['Математика и компьютерные науки', 'it', 'bachelor', 'ru', 'https://admission.rudn.ru/undergraduate/directions/programs/matematika_i_kompyuternye_nauki_ochnaya102784_112379/8412494/', '4 года'],
+      ['Фундаментальная информатика и информационные технологии', 'it', 'bachelor', 'ru', 'https://admission.rudn.ru/undergraduate/directions/programs/fundamentalnaya_informatika_i_informatsionnye_tekhnologii_ochnaya105543_112380/8412495/', '4 года'],
+    ],
+    documents: ['Выбери категорию поступающего на международном портале РУДН: комплект документов зависит от основания поступления.'],
+    career: 'Математическое моделирование, системный анализ, разработка программ и научная работа.',
+  },
+  {
+    id: 'xjtlu', country: 'china', city: 'Сучжоу', name: 'Сианьский университет Цзяотун–Ливерпуль',
+    aliases: 'xjtlu xian jiaotong liverpool university suzhou цзяотун ливерпуль',
+    site: 'https://www.xjtlu.edu.cn/en/', admission: 'https://www.xjtlu.edu.cn/en/admissions/global/how-to-apply', programsUrl: 'https://www.xjtlu.edu.cn/en/study/undergraduate',
+    programs: [
+      ['Architecture', 'design', 'bachelor', 'en', 'https://www.xjtlu.edu.cn/en/study/undergraduate/architecture'],
+      ['Computer Science and Technology', 'it', 'bachelor', 'en', 'https://www.xjtlu.edu.cn/en/study/undergraduate/computer-science-and-technology'],
+      ['Economics', 'business', 'bachelor', 'en', 'https://www.xjtlu.edu.cn/en/study/undergraduate/economics'],
+    ],
+    documents: ['В инструкции для иностранных кандидатов проверь требования к академической выписке и подтверждению английского языка.'],
+    career: 'Архитектурное проектирование, разработка ПО или экономические исследования в зависимости от направления.',
+  },
+  {
+    id: 'unnc', country: 'china', city: 'Нинбо', name: 'Ноттингемский университет в Нинбо',
+    aliases: 'university of nottingham ningbo china unnc ноттингем',
+    site: 'https://www.nottingham.edu.cn/en/', admission: 'https://www.nottingham.edu.cn/en/study-with-us/undergraduate/how-to-apply.aspx', programsUrl: 'https://www.nottingham.edu.cn/en/study-with-us/undergraduate/home.aspx',
+    programs: [
+      ['Computer Science', 'it', 'bachelor', 'en', 'https://www.nottingham.edu.cn/en/study-with-us/undergraduate/courses/prospectus.aspx?id=9270dd66-3c75-45de-bebe-bafe5d78c7c1'],
+      ['Architecture', 'design', 'bachelor', 'en', 'https://www.nottingham.edu.cn/en/study-with-us/undergraduate/courses/prospectus.aspx?id=e47794c0-0d84-4b86-8359-1bb46b9a722c'],
+      ['Economics', 'business', 'bachelor', 'en', 'https://www.nottingham.edu.cn/en/study-with-us/undergraduate/courses/prospectus.aspx?id=ca34913e-0d9e-43d8-9992-376b0dab0d21&language=en-GB'],
+    ],
+    documents: ['В разделе How to apply проверь академические документы, подтверждение английского и подходящий год зачисления.'],
+    career: 'Разработка ПО, архитектурные студии или аналитика рынков; продолжение учёбы по выбранному профилю.',
+  },
+  {
+    id: 'aitu', country: 'kazakhstan', city: 'Астана', name: 'Astana IT University',
+    aliases: 'астана айти университет аиту aitu astana it university',
+    site: 'https://astanait.edu.kz/en', admission: 'https://astanait.edu.kz/en/bachelor', programsUrl: 'https://astanait.edu.kz/en/bachelor',
+    programs: [
+      ['Computer Science', 'it', 'bachelor', 'en', 'https://astanait.edu.kz/en/Computer-Science-bachelor', '3 года'],
+      ['Software Engineering', 'it', 'bachelor', 'en', 'https://astanait.edu.kz/en/Software-Engineering-bachelor', '3 года'],
+      ['Cybersecurity', 'it', 'bachelor', 'en', 'https://astanait.edu.kz/en/Cybersecurity', '3 года'],
+    ],
+    documents: ['Уточни в приёмной комиссии требования для иностранных граждан к документу об образовании и уровню английского.'],
+    career: 'Разработка программных систем, анализ данных, обеспечение информационной безопасности.',
+  },
+  {
+    id: 'sdu', country: 'kazakhstan', city: 'Каскелен', name: 'SDU University',
+    aliases: 'университет сулеймана демиреля сду каскелен kaskelen qasqelen suleyman demirel',
+    site: 'https://sdu.edu.kz/en/', admission: 'https://sdu.edu.kz/en/international-admissions/', programsUrl: 'https://sdu.edu.kz/en/admission-3-2/',
+    programs: [
+      ['Computer Science', 'it', 'bachelor', 'en', 'https://sdu.edu.kz/en/computer-science-3/', '4 года'],
+      ['Software Engineering', 'it', 'bachelor', 'en', 'https://sdu.edu.kz/en/software-engineering-2/', '4 года'],
+      ['Два иностранных языка', 'society', 'bachelor', 'en', 'https://sdu.edu.kz/en/foreign-language-two-foreign-languages/'],
+    ],
+    documents: ['В международном разделе SDU проверь перечень документов и условия подтверждения английского языка.'],
+    career: 'В зависимости от программы: работа в ИТ, преподавание иностранных языков или продолжение образования.',
+  },
+  {
+    id: 'nyuad', country: 'uae', city: 'Абу-Даби', name: 'Нью-Йоркский университет в Абу-Даби',
+    aliases: 'nyuad nyu abu dhabi new york university нью йоркский нью йорк',
+    site: 'https://nyuad.nyu.edu/en/', admission: 'https://nyuad.nyu.edu/en/apply/undergraduate/apply.html', programsUrl: 'https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html',
+    programs: [
+      ['Computer Science', 'it', 'bachelor', 'en', 'https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors/computer-science-major.html'],
+      ['Economics', 'business', 'bachelor', 'en', 'https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors/economics-major.html'],
+      ['Physics', 'science', 'bachelor', 'en', 'https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors/physics-major.html'],
+    ],
+    documents: ['Проверь требования к анкете Common Application для NYU и укажи кампус Абу-Даби среди выбранных кампусов.'],
+    career: 'Вычислительные исследования, разработка ПО, экономическая аналитика или работа в физической лаборатории.',
+  },
+  {
+    id: 'uowd', country: 'uae', city: 'Дубай', name: 'Университет Вуллонгонга в Дубае',
+    aliases: 'university of wollongong in dubai uowd дубае вуллонгонг воллонгонг',
+    site: 'https://www.uowdubai.ac.ae/', admission: 'https://www.uowdubai.ac.ae/join-uowd/admission-requirements/bachelors-degrees', programsUrl: 'https://www.uowdubai.ac.ae/degrees/bachelors',
+    programs: [
+      ['Computer Science', 'it', 'bachelor', 'en', 'https://www.uowdubai.ac.ae/degrees/bachelors/computer-science/bachelor-computer-science', '3 или 4 года в зависимости от траектории поступления'],
+      ['Finance', 'business', 'bachelor', 'en', 'https://www.uowdubai.ac.ae/degrees/bachelors/business/bachelor-business-finance', '3 или 4 года в зависимости от траектории поступления'],
+      ['Marketing', 'business', 'bachelor', 'en', 'https://www.uowdubai.ac.ae/degrees/bachelors/business/bachelor-business-marketing', '3 или 4 года в зависимости от траектории поступления'],
+    ],
+    documents: ['Сверь требования к своему школьному аттестату, английскому языку и варианту поступления с подготовительным годом или без него.'],
+    career: 'Разработка ПО, финансовый анализ или маркетинг в зависимости от выбранного профиля.',
+  },
+  {
+    id: 'metropolitan', country: 'serbia', city: 'Белград', name: 'Университет Метрополитан',
+    aliases: 'metropolitan univerzitet belgrade metropolitan university beograd ниш',
+    site: 'https://www.metropolitan.ac.rs/', admission: 'https://www.metropolitan.ac.rs/upis/', programsUrl: 'https://www.metropolitan.ac.rs/osnovne-studije/',
+    programs: [
+      ['Программная инженерия', 'it', 'bachelor', 'sr', 'https://www.metropolitan.ac.rs/osnovne-studije/fakultet-informacionih-tehnologija/softversko-inzenjerstvo/', '4 года'],
+      ['Информационные технологии', 'it', 'bachelor', 'sr', 'https://www.metropolitan.ac.rs/osnovne-studije/fakultet-informacionih-tehnologija/informacione-tehnologije/', '4 года'],
+      ['Графический дизайн', 'design', 'bachelor', 'sr', 'https://www.metropolitan.ac.rs/fakultet-digitalnih-umetnosti-2/graficki-dizajn/', '4 года'],
+    ],
+    documents: ['Сверь правила выбранного факультета: формат вступительных испытаний на дизайне отличается от технических программ.'],
+    career: 'Разработка и тестирование ПО, сопровождение ИТ-систем, работа в дизайн-студиях.',
+  },
+  {
+    id: 'belgrade-arts', country: 'serbia', city: 'Белград', name: 'Университет искусств в Белграде',
+    aliases: 'university of arts in belgrade univerzitet umetnosti beograd uab музыка искусство',
+    site: 'https://www.arts.bg.ac.rs/en/', admission: 'https://www.arts.bg.ac.rs/studije/konkursi-za-upis/', programsUrl: 'https://www.arts.bg.ac.rs/en/studies/catalogue-of-study-programmes/program-finder/',
+    programs: [
+      ['Музыкальная композиция', 'arts', 'bachelor', 'sr', 'https://www.arts.bg.ac.rs/en/studies/degrees-in-serbian/music/', '8 семестров'],
+      ['Музыкальное исполнительство', 'arts', 'bachelor', 'sr', 'https://www.arts.bg.ac.rs/wp-content/uploads/2018/03/Music-Performance-BA-2.pdf', '8 семестров'],
+      ['Дизайн', 'design', 'bachelor', 'sr', 'https://www.arts.bg.ac.rs/wp-content/uploads/2018/11/Osnovne-studije-Dizajn-predmeti_EN.pdf'],
+    ],
+    documents: ['Выбери факультет в объявлении о наборе: проверь требования к творческому испытанию, портфолио или прослушиванию.'],
+    career: 'Композиция, концертное исполнительство и дизайн; конкретная специализация зависит от факультета и выбранного модуля.',
   },
 ];
