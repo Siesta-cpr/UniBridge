@@ -1,0 +1,156 @@
+/* UniBridge's visual layer: precise type, generous space and photographs first.
+   The system font and CSS transitions require no assets or animation library. */
+:root {
+  --ink: #1d1d1f; --muted: #58585e; --surface: #fafafa; --line: #e1e1e5;
+  --canvas: #f3f3f5; --depth: 0 2px 6px #00000005, 0 11px 26px -18px #13131b2c;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.72,.28,1);
+  font-family: var(--sans); -webkit-font-smoothing: antialiased;
+}
+body { background: var(--surface); }
+.wrap { width: min(91%, 1240px); }
+.header { min-height: 68px; border-bottom: 1px solid var(--line); }
+.brand { gap: 5px; font-size: 23px; letter-spacing: -.065em; }
+.brand img { width: 52px; }
+.nav-trigger { color: #47474d; font-size: 13px; font-weight: 500; }
+.nav-panel { border-color: var(--line); border-radius: 16px; box-shadow: 0 14px 40px #15151f12; }
+.nav-trigger:hover, .nav-trigger[aria-expanded="true"], .nav-panel :is(a,button):hover { background: var(--canvas); }
+.header-actions { gap: 12px; }
+.search-icon svg { width: 19px; height: 19px; }
+.pill, .outline { min-height: 39px; font-weight: 600; letter-spacing: -.015em; }
+.pill { background: #222225; border-color: #222225; }
+.pill:hover { background: #37373b; }
+.outline { background: #fff; border-color: #d7d7dc; }
+.outline:hover { background: #f0f0f2; border-color: #b6b6bc; }
+.hero {
+  max-width: 1240px; display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: clamp(24px, 5vw, 78px); align-items: center; padding-block: clamp(35px, 5vw, 78px);
+  background: none; isolation: auto; overflow: visible;
+}
+.hero-copy { padding: 0; min-width: 0; }
+.hero p.eyebrow, .campus-postcard .campus-dateline, #university .campus-dateline, #university .campus-kicker {
+  color: #5b5b63; margin: 0; font: 650 11px/1.35 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.hero p.eyebrow { margin-bottom: clamp(14px, 2vw, 25px); }
+.hero h1 { font: 690 clamp(52px, 6.05vw, 90px)/.99 var(--sans); letter-spacing: -.067em; }
+.hero .hero-subtitle { max-width: 36ch; margin: 21px 0 0; color: var(--muted); font: 450 clamp(17px,1.42vw,21px)/1.44 var(--sans); letter-spacing: -.024em; }
+.hero-actions { display: flex; gap: clamp(16px,2vw,27px); align-items: center; flex-wrap: wrap; margin-top: 27px; }
+.hero-actions .pill { min-height: 47px; padding: 12px 21px; }
+.hero-secondary { font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b1b1b6; }
+.hero-campus {
+  position: relative; isolation: isolate; display: block; min-width: 0; width: 100%; aspect-ratio: 1.48;
+  border: none; padding: 0; border-radius: clamp(22px,2.4vw,36px); overflow: hidden;
+  color: white; text-align: left; background: #575c59; box-shadow: var(--depth);
+}
+.hero-campus img, .hero-campus::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-campus img { display: block; object-fit: cover; z-index: -2; }
+.hero-campus::after { content: ''; z-index: -1; background: linear-gradient(0deg,#101318bc,transparent 58%); }
+.hero-campus-tag {
+  position: absolute; top: clamp(15px,2vw,26px); left: clamp(15px,2vw,26px); padding: 7px 12px 8px; border-radius: 24px;
+  background: #fffffff0; color: #29292d; font-size: 12px; font-weight: 620; line-height: 1.2;
+}
+.hero-campus-copy { position: absolute; left: clamp(16px,2.4vw,33px); bottom: clamp(16px,2.4vw,33px); right: 68px; display: grid; gap: 6px; }
+.hero-campus-copy span { font-size: 11px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+.hero-campus-copy strong { font: 640 clamp(24px,2.55vw,37px)/1.02 var(--sans); letter-spacing: -.045em; }
+.hero-campus-open {
+  position: absolute; right: clamp(15px,2.3vw,30px); bottom: clamp(16px,2.3vw,30px); display: grid; place-items: center;
+  width: 37px; height: 37px; border: 1px solid #ffffff85; color: #fff; background: #24242888; border-radius: 50%; font-size: 19px;
+}
+.benefits { border-block: 1px solid var(--line); padding-block: 17px; color: #55555a; }
+.benefits div { min-height: 36px; gap: 11px; font-weight: 530; }
+.benefits svg { width: 27px; height: 27px; stroke-width: 1.85; }
+h2:not(:where(#countries *, #catalog *, #country *)), #university :is(#university-title,#program-title) { font-family: var(--sans); font-weight: 670; letter-spacing: -.048em; text-wrap: balance; }
+.section h2 { margin-bottom: 12px; }
+.finder-form { background: #f1f1f3; border-color: var(--line); padding: clamp(18px,2.5vw,32px); }
+.finder-form :is(input, select), .campus-filter select, dialog:not(:where(#catalog, #country)) input { border-color: #cdced3; border-radius: 12px; }
+.finder-form :is(input,select) { font-size: 16px; }
+.catalog-note, #university-status { color: var(--muted); }
+:is(.campus-postcard, #university)[data-country] {
+  --paper: #fff; --text: #202023; --subtle: #5d5d63; --rule: #e1e1e5; --accent: #36363b; --wash: #f4f4f6;
+}
+.campus-postcard {
+  border-radius: 21px; box-shadow: var(--depth); background: white; border-color: #e6e6e9;
+}
+.postcard-foot { color: #626267; font-size: 13px; }
+.postcard-cover .university-card-photo { aspect-ratio: 1.7; }
+.postcard-copy h3 { font: 650 clamp(21px,1.8vw,28px)/1.13 var(--sans); letter-spacing: -.04em; }
+:is(.campus-postcard, #university) .campus-dateline { font-size: 10px; white-space: normal; }
+:is(.campus-postcard, #university) .campus-dateline > :only-child { flex: 1; }
+.course-name { font-family: var(--sans); font-weight: 625; }
+#university, dialog:not(:where(#country, #catalog)) { border-radius: 23px; border-color: #e8e8ec; box-shadow: 0 28px 98px #1a1b222e; }
+dialog:not(:where(#country, #catalog))::backdrop, #university::backdrop { background: #14151873; backdrop-filter: blur(5px); }
+#university .close { background: #fffffff2; border: 0; color: #303033; box-shadow: 0 2px 10px #0003; }
+#university .close:hover { background: white; }
+#university .campus-title-block { background: white; }
+#university .campus-cover .university-photo { height: clamp(220px,32vw,380px); }
+#university .campus-cover-caption, .postcard-caption {
+  left: 12px; bottom: 12px; border-radius: 13px; padding: 5px 9px; font: 500 11px/1.35 var(--sans); background: #1f2023b8;
+}
+#university .campus-section-top h3, #university .campus-practical h3 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; }
+#university .program-button { background: #f8f8fa; border: 1px solid #e6e6ea; border-radius: 17px; }
+#university .program-button:hover { border-color: #c8c8cd; box-shadow: none; }
+.course-top .field-engraving { background: var(--field-tint); padding: 5px; width: 40px; height: 38px; border-radius: 11px; }
+.course-mast { border: 0; border-radius: 17px; }
+#university .program-facts div, .steps li, .services article, #about { background: #f0f0f2; border: 1px solid var(--line); }
+.footer { background: #202022; color: #fcfcfd; }
+.footer p, .photo-credits { color: #d6d6db; }
+.pill:focus-visible, .outline:focus-visible, :focus-visible { outline-color: #3373a8; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.campus-postcard,.hero-campus,.pill,.outline,.program-button,.hero-campus img):not(:where(#countries *, #catalog *, #country *)) {
+    transition: transform .32s var(--ease), box-shadow .32s var(--ease), background-color .22s ease, border-color .22s ease;
+  }
+  .campus-postcard:hover { transform: translateY(-3px); border-color: #cacacf; box-shadow: 0 4px 10px #15152008, 0 16px 30px -18px #15152035; }
+  .hero-campus:hover img { transform: scale(1.025); }
+  #university .program-button:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:not(:where(#country, #catalog)) { animation: panel-in .23s var(--ease) both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (max-width: 800px) {
+  .hero { gap: 24px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .hero h1 { font-size: clamp(44px,6.6vw,58px); }
+  .hero-campus { aspect-ratio: 1.06; }
+}
+@media (max-width: 620px) {
+  .wrap { width: min(92%,1240px); }
+  .header { min-height: 58px; }
+  .brand { gap: 3px; font-size: 21px; }
+  .brand img { width: 39px; }
+  .header-actions { gap: 4px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; padding-block: 29px; }
+  .hero h1 { font-size: clamp(43px,11vw,62px); }
+  .hero .hero-subtitle { margin-top: 13px; }
+  .hero-actions { margin-top: 17px; }
+  .hero-campus { aspect-ratio: 1.56; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 19px; }.brand img { width: 31px; }
+  .hero h1 { font-size: 42px; }.hero-actions { gap: 14px; }
+  .hero-campus-copy strong { font-size: 22px; }.hero-campus-copy { right: 54px; }
+}
+
+.account-short { display: none; }
+@media (max-width: 620px) {
+  .account-full { display: none; }
+  .account-short { display: inline; }
+  .header-actions .account { padding-inline: 12px; }
+}
+
+/* Keep the original editorial look for destinations and their catalogue.
+   The newer visual layer still applies to the university cards and programmes. */
+#countries, #catalog, #country, #saved-list {
+  --ink: #14213b; --muted: #3e495d; --line: #d9dce4;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#countries.wrap { width: min(93%, 1280px); color: var(--ink); }
+:is(#countries, #catalog) .outline {
+  min-height: 0; color: var(--ink); background: transparent;
+  border-color: var(--ink); font-weight: normal; letter-spacing: normal;
+}
+:is(#countries, #catalog) .outline:hover { background: #e6ecf5; }
+#country .dialog-actions :is(.pill,.outline) {
+  min-height: 0; font-weight: normal; letter-spacing: normal;
+}
+#country .dialog-actions .outline { background: transparent; }
+#country .dialog-actions .outline:hover { background: var(--wash); }
